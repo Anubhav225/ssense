@@ -8,6 +8,13 @@ the APLiance replication benchmark, and the Sovereign Workstation Edge profile.
 import os
 import sys
 
+if "--allow-deprecated-hardcoded" not in sys.argv:
+    raise SystemExit(
+        "QUARANTINED: generate_paper_eval_figures.py contains hardcoded, non-measured arrays "
+        "and is disabled to protect scientific integrity. Use "
+        "scripts/generate_industry_benchmark_report.py instead."
+    )
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 if hasattr(sys.stderr, 'reconfigure'):
